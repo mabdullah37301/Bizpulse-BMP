@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Monthly Report - {{ month }}</h2>
+
+<form method="GET">
+    Choose month: <input type="month" name="month" value="{{ month }}">
+    <button type="submit">Show</button>
+    <a class="button" href="/monthly-report/csv?month={{ month }}">Download CSV</a>
+</form>
+
+<table>
+    <tr><th>Section</th><th>Item</th><th>Value</th></tr>
+    {% for row in rows %}
+    <tr><td>{{ row[0] }}</td><td>{{ row[1] }}</td><td>{{ row[2] }}</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

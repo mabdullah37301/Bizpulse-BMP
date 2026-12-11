@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Alerts</h2>
+<p>Alerts are also saved in the file outbox.txt (this is our simple version of sending an email).</p>
+
+<div class="box">
+    <p>Alert when a discount is more than <b>{{ limit }}%</b> of the order value.</p>
+    {% if session.role == "admin" %}
+    <form method="POST" action="/alerts/limit">
+        New limit (%): <input type="number" step="0.1" min="0" max="100" name="limit" value="{{ limit }}">
+        <button type="submit">Save</button>
+    </form>
+    {% endif %}
+</div>
+
+<table>
+    <tr><th>Time</th><th>Alert</th></tr>
+    {% for a in alerts %}
+    <tr><td>{{ a.alert_time }}</td><td>{{ a.message }}</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

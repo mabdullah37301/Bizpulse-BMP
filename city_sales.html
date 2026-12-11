@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Sales by City</h2>
+<table>
+    <tr><th>City</th><th>Orders</th><th>Revenue</th><th>Returned orders</th><th>Return rate</th></tr>
+    {% for c in cities %}
+    <tr>
+        <td>{{ c["city"] }}</td>
+        <td>{{ c["orders"] }}</td>
+        <td>{{ "%.2f"|format(c["revenue"]) }}</td>
+        <td>{{ c["returned"] }}</td>
+        <td>{{ c["return_rate"] }}%</td>
+    </tr>
+    {% endfor %}
+</table>
+<p>Revenue counts only placed and delivered orders. Return rate = returned orders / all orders of that city.</p>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Users and Roles</h2>
+
+<div class="box">
+    <h3>Add a user</h3>
+    <form method="POST">
+        <p>Username:<br><input type="text" name="username" required></p>
+        <p>Password:<br><input type="password" name="password" required></p>
+        <p>Role:<br>
+        <select name="role">
+            <option value="staff">Staff</option>
+            <option value="admin">Admin</option>
+        </select></p>
+        <button type="submit">Create User</button>
+    </form>
+</div>
+
+<table>
+    <tr><th>ID</th><th>Username</th><th>Role</th></tr>
+    {% for u in users %}
+    <tr><td>{{ u.id }}</td><td>{{ u.username }}</td><td>{{ u.role }}</td></tr>
+    {% endfor %}
+</table>
+<p>Staff can manage orders, products, customers and stock. Only admins can see profit and the monthly report,
+change customer scores and manage users.</p>
+{% endblock %}

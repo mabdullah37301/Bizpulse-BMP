@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Customer Reliability Scores</h2>
+<p>Score = (returned orders + cancelled orders) / total orders. Customers with fewer than 3 orders get
+"Not enough history". Below 20% = Low risk, 20% to 40% = Medium risk, above 40% = High risk.
+Only order history is used.</p>
+
+<table>
+    <tr><th>Customer</th><th>City</th><th>Orders</th><th>Returned + Cancelled</th><th>Score</th><th>Label</th>
+    {% if session.role == "admin" %}<th>Admin override</th>{% endif %}</tr>
+    {% for s in scores %}
+    <tr>
+        <td>{{ s["name"] }}</td>
+        <td>{{ s["city"] }}</td>
+        <td>{{ s["total"] }}</td>
+        <td>{{ s["bad"] }}</td>
+        <td>{{ s["percent"] }}%</td>
+        <td>{{ s["label"] }}{% if s["overridden"] %} (changed by admin){% endif %}</td>
+        {% if session.role == "admin" %}
+        <td>
+            <form method="POST" action="/customer-scores/override">
+                <input type="hidden" name="customer_id" value="{{ s['id'] }}">
+                <select name="label">
+                    <option value="">Automatic</option>
+                    <option value="Low risk">Low risk</option>
+                    <option value="Medium risk">Medium risk</option>
+                    <option value="High risk">High risk</option>
+                    <option value="Not enough history">Not enough history</option>
+                </select>
+                <button type="submit">Save</button>
+            </form>
+        </td>
+        {% endif %}
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
