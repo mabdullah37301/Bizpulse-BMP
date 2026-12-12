@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{% if customer %}Edit Customer{% else %}Add Customer{% endif %}</h2>
+<form method="POST">
+    <p>Name:<br>
+    <input type="text" name="name" value="{{ customer.name if customer else '' }}" required></p>
+
+    <p>Phone:<br>
+    <input type="text" name="phone" value="{{ customer.phone if customer else '' }}"></p>
+
+    <p>City:<br>
+    <input type="text" name="city" value="{{ customer.city if customer else '' }}" required></p>
+
+    <p>Address:<br>
+    <input type="text" name="address" value="{{ customer.address if customer else '' }}"></p>
+
+    <button type="submit">Save</button>
+    <a href="/customers">Cancel</a>
+</form>
+{% endblock %}

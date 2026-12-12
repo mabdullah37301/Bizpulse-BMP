@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Orders</h2>
+<a class="button" href="/orders/new">New Order</a>
+<table>
+    <tr><th>Order No.</th><th>Date</th><th>Customer</th><th>Total</th><th>Discount</th><th>Status</th><th>Reason</th><th></th></tr>
+    {% for o in orders %}
+    <tr>
+        <td><a href="/orders/{{ o.id }}">{{ o.order_number }}</a></td>
+        <td>{{ o.order_date }}</td>
+        <td>{{ o.customer_name }}</td>
+        <td>{{ "%.2f"|format(o.total) }}</td>
+        <td>{{ "%.2f"|format(o.discount) }}</td>
+        <td class="status-{{ o.status }}">{{ o.status }}</td>
+        <td>{{ o.reason }}</td>
+        <td><a href="/orders/{{ o.id }}/slip">Slip</a></td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

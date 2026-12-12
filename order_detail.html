@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Order {{ order.order_number }}</h2>
+<p>Customer: {{ order.customer_name }} ({{ order.city }})<br>
+Date: {{ order.order_date }}<br>
+Status: <b class="status-{{ order.status }}">{{ order.status }}</b><br>
+{% if order.reason %}Reason: {{ order.reason }}<br>{% endif %}</p>
+
+<table>
+    <tr><th>Product</th><th>Quantity</th><th>Price</th><th>Amount</th></tr>
+    {% for i in items %}
+    <tr>
+        <td>{{ i.product_name }}</td>
+        <td>{{ i.quantity }}</td>
+        <td>{{ "%.2f"|format(i.price) }}</td>
+        <td>{{ "%.2f"|format(i.quantity * i.price) }}</td>
+    </tr>
+    {% endfor %}
+</table>
+<p>Discount: {{ "%.2f"|format(order.discount) }}<br>
+<b>Total: {{ "%.2f"|format(order.total) }}</b></p>
+
+<a class="button" href="/orders/{{ order.id }}/slip">Open Order Slip</a>
+
+{% if order.status == "Placed" %}
+<div class="box">
+    <h3>Change status</h3>
+    <form method="POST" action="/orders/{{ order.id }}/status">
+        <input type="hidden" name="new_status" value="Delivered">
+        <button type="submit">Mark as Delivered</button>
+    </form>
+    <br>
+    <form method="POST" action="/orders/{{ order.id }}/status">
+        <input type="hidden" name="new_status" value="Cancelled">
+        <input type="text" name="reason" placeholder="Reason for cancelling" required>
+        <button type="submit">Cancel Order</button>
+    </form>
+</div>
+{% elif order.status == "Delivered" %}
+<div class="box">
+    <h3>Return this order</h3>
+    <form method="POST" action="/orders/{{ order.id }}/status">
+        <input type="hidden" name="new_status" value="Returned">
+        <input type="text" name="reason" placeholder="Reason for return" required>
+        <label><input type="checkbox" name="resellable"> Items can be sold again (add back to stock)</label>
+        <br><br>
+        <button type="submit">Mark as Returned</button>
+    </form>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="slip">
+    <h2>BizPulse - Order Slip</h2>
+    <p><b>Slip No: {{ order.order_number }}</b><br>
+    Date: {{ order.order_date }}</p>
+
+    <p>Customer: {{ order.customer_name }}<br>
+    Phone: {{ order.phone }}<br>
+    Address: {{ order.address }}, {{ order.city }}</p>
+
+    <table>
+        <tr><th>Product</th><th>Qty</th><th>Price</th><th>Amount</th></tr>
+        {% for i in items %}
+        <tr>
+            <td>{{ i.product_name }}</td>
+            <td>{{ i.quantity }}</td>
+            <td>{{ "%.2f"|format(i.price) }}</td>
+            <td>{{ "%.2f"|format(i.quantity * i.price) }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <p>Subtotal: {{ "%.2f"|format(order.total + order.discount) }}<br>
+    Discount: {{ "%.2f"|format(order.discount) }}<br>
+    <b>Total to pay: Rs {{ "%.2f"|format(order.total) }}</b></p>
+
+    <p>Thank you for your order!</p>
+    <button class="noprint" onclick="window.print()">Print Slip</button>
+    <a class="noprint" href="/orders">Back to orders</a>
+</div>
+{% endblock %}

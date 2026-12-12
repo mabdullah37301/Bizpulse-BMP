@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{% if product %}Edit Product{% else %}Add Product{% endif %}</h2>
+<form method="POST">
+    <p>Name:<br>
+    <input type="text" name="name" value="{{ product.name if product else '' }}" required></p>
+
+    <p>Cost price (what we pay):<br>
+    <input type="number" step="0.01" min="0" name="cost_price" value="{{ product.cost_price if product else '' }}" required></p>
+
+    <p>Sell price:<br>
+    <input type="number" step="0.01" min="0" name="sell_price" value="{{ product.sell_price if product else '' }}" required></p>
+
+    {% if not product %}
+    <p>Starting stock:<br>
+    <input type="number" min="0" name="stock" value="0" required></p>
+    {% endif %}
+
+    <p>Reorder point (warn when stock goes down to this number):<br>
+    <input type="number" min="0" name="reorder_point" value="{{ product.reorder_point if product else 5 }}" required></p>
+
+    <button type="submit">Save</button>
+    <a href="/products">Cancel</a>
+</form>
+{% endblock %}

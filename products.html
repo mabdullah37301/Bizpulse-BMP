@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Products</h2>
+<a class="button" href="/products/add">Add Product</a>
+<table>
+    <tr><th>ID</th><th>Name</th><th>Cost Price</th><th>Sell Price</th><th>Stock</th><th>Reorder Point</th><th></th></tr>
+    {% for p in products %}
+    <tr>
+        <td>{{ p.id }}</td>
+        <td>{{ p.name }}</td>
+        <td>{{ "%.2f"|format(p.cost_price) }}</td>
+        <td>{{ "%.2f"|format(p.sell_price) }}</td>
+        <td>{{ p.stock }}</td>
+        <td>{{ p.reorder_point }}</td>
+        <td><a href="/products/edit/{{ p.id }}">Edit</a></td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
