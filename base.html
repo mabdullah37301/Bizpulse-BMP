@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BizPulse</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+{% if session.username %}
+<div class="topbar">
+    <span class="logo">BizPulse</span>
+    <span>Logged in as {{ session.username }} ({{ session.role }}) | <a href="/logout">Logout</a></span>
+</div>
+
+<div class="menu">
+    <a href="/">Home</a>
+    <b>Module 1:</b>
+    <a href="/orders">Orders</a>
+    <a href="/orders/new">New Order</a>
+    <a href="/products">Products</a>
+    <a href="/customers">Customers</a>
+    <b>Module 2:</b>
+    <a href="/stock">Stock</a>
+    <a href="/purchases">Purchases</a>
+    <a href="/simulation">Simulation</a>
+    <a href="/expenses">Expenses</a>
+    {% if session.role == "admin" %}<a href="/profit">Profit</a>{% endif %}
+    <b>Module 3:</b>
+    <a href="/city-sales">City Sales</a>
+    <a href="/customer-scores">Customer Scores</a>
+    <a href="/alerts">Alerts</a>
+    {% if session.role == "admin" %}
+    <a href="/monthly-report">Monthly Report</a>
+    <a href="/activity">Activity Log</a>
+    <a href="/users">Users</a>
+    {% endif %}
+</div>
+{% endif %}
+
+<div class="content">
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

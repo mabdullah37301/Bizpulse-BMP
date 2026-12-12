@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Welcome to BizPulse</h2>
+<p>A simple business management system for orders, stock, money and reports.</p>
+
+<div class="box">
+    <h3>Module 1: Orders and Customers</h3>
+    <p>Products, customers, new orders, order slips, returns and cancellations.</p>
+</div>
+<div class="box">
+    <h3>Module 2: Stock and Money</h3>
+    <p>Supplier purchases, stock warnings, simulation, expenses and profit.</p>
+</div>
+<div class="box">
+    <h3>Module 3: Reports and Control</h3>
+    <p>City sales, customer scores, monthly report, alerts, activity log and users.</p>
+</div>
+
+<h3>Latest alerts</h3>
+{% if alerts %}
+<table>
+    <tr><th>Time</th><th>Alert</th></tr>
+    {% for a in alerts %}
+    <tr><td>{{ a.alert_time }}</td><td>{{ a.message }}</td></tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No alerts yet.</p>
+{% endif %}
+{% endblock %}
