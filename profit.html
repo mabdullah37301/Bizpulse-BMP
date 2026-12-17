@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Profit Summary</h2>
+
+<table class="small-table">
+    <tr><td>Money invested</td><td>Rs {{ "%.2f"|format(invested) }}</td></tr>
+    <tr><td>Sales (after discounts and returns)</td><td>Rs {{ "%.2f"|format(overall["sales"]) }}</td></tr>
+    <tr><td>Cost of products sold</td><td>Rs {{ "%.2f"|format(overall["cost"]) }}</td></tr>
+    <tr><td>Expenses</td><td>Rs {{ "%.2f"|format(overall["expenses"]) }}</td></tr>
+    <tr><td><b>Profit</b></td><td><b>Rs {{ "%.2f"|format(overall["profit"]) }}</b></td></tr>
+</table>
+<p>Profit = Sales after discounts and returns - Cost of products sold - Expenses</p>
+
+<h3>Profit per product</h3>
+<p>(before discounts, because a discount is given on the whole order)</p>
+<table>
+    <tr><th>Product</th><th>Units sold</th><th>Revenue</th><th>Cost</th><th>Profit</th></tr>
+    {% for p in product_profits %}
+    <tr>
+        <td>{{ p["name"] }}</td>
+        <td>{{ p["units"] }}</td>
+        <td>{{ "%.2f"|format(p["revenue"]) }}</td>
+        <td>{{ "%.2f"|format(p["cost"]) }}</td>
+        <td>{{ "%.2f"|format(p["profit"]) }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

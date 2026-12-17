@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Stock List</h2>
+<table>
+    <tr><th>Product</th><th>In Stock</th><th>Reorder Point</th><th>Status</th></tr>
+    {% for p in products %}
+    <tr>
+        <td>{{ p.name }}</td>
+        <td>{{ p.stock }}</td>
+        <td>{{ p.reorder_point }}</td>
+        {% if p.stock <= p.reorder_point %}
+        <td class="warning">LOW STOCK - order more</td>
+        {% else %}
+        <td>OK</td>
+        {% endif %}
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

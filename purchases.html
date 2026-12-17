@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Supplier Purchases</h2>
+
+<div class="box">
+    <h3>Add a purchase</h3>
+    <form method="POST">
+        <p>Product:<br>
+        <select name="product_id">
+            {% for p in products %}
+            <option value="{{ p.id }}">{{ p.name }} (stock: {{ p.stock }})</option>
+            {% endfor %}
+        </select></p>
+        <p>Supplier:<br><input type="text" name="supplier" required></p>
+        <p>Quantity:<br><input type="number" min="1" name="quantity" required></p>
+        <p>Cost per piece:<br><input type="number" step="0.01" min="0" name="unit_cost" required></p>
+        <button type="submit">Save Purchase</button>
+    </form>
+</div>
+
+<h3>Purchase history</h3>
+<table>
+    <tr><th>Date</th><th>Product</th><th>Supplier</th><th>Quantity</th><th>Cost per piece</th><th>Total cost</th></tr>
+    {% for h in history %}
+    <tr>
+        <td>{{ h.purchase_date }}</td>
+        <td>{{ h.product_name }}</td>
+        <td>{{ h.supplier }}</td>
+        <td>{{ h.quantity }}</td>
+        <td>{{ "%.2f"|format(h.unit_cost) }}</td>
+        <td>{{ "%.2f"|format(h.quantity * h.unit_cost) }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

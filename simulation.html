@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Inventory Simulation</h2>
+<p>Reorder Point = Average Daily Sales x Delivery Days + Safety Stock.<br>
+Average daily sales is taken from the last 30 days of orders.</p>
+
+<form method="POST">
+    Delivery days: <input type="number" step="0.5" min="0" name="delivery_days" value="{{ delivery_days }}">
+    Safety stock: <input type="number" min="0" name="safety_stock" value="{{ safety_stock }}">
+    What if sales go up by (%): <input type="number" min="0" name="increase" value="{{ increase }}">
+    <button type="submit">Run</button>
+</form>
+
+<table>
+    <tr>
+        <th>Product</th><th>In Stock</th><th>Sold (30 days)</th><th>Average per day</th>
+        <th>Reorder point (normal)</th><th>Reorder point (if sales +{{ increase }}%)</th><th>Advice</th>
+    </tr>
+    {% for r in rows %}
+    <tr>
+        <td>{{ r["name"] }}</td>
+        <td>{{ r["stock"] }}</td>
+        <td>{{ r["sold"] }}</td>
+        <td>{{ r["average_daily"] }}</td>
+        <td>{{ r["normal_point"] }}</td>
+        <td>{{ r["whatif_point"] }}</td>
+        <td {% if r["advice"] == "Order more stock" %}class="warning"{% endif %}>{{ r["advice"] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
